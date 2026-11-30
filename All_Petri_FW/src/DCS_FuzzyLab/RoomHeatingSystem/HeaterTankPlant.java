@@ -128,8 +128,8 @@ public class HeaterTankPlant {
 
 		
 		ArrayList<PlaceNameWithWeight> input2 = new ArrayList<>();
-		input2.add(new PlaceNameWithWeight("p0", 0.1F)); 
-		
+		input2.add(new PlaceNameWithWeight("p0", 1F));
+
 		ArrayList<String> output2 = new ArrayList<>();
 		output2.add("x2old"); 
 		

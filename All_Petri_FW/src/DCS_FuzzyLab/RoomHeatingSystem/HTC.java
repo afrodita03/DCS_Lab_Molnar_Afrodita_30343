@@ -26,7 +26,7 @@ public class HTC {
 	pn.PetriNetName = "HTC";
 	pn.NetworkPort = 1083;
 	
-	pn.SetInputFile("D:\\PetriInputData\\HTC.txt"); 
+	pn.SetInputFile("D:\\AUT AN 4 SEM 1\\Distributed Control Systems\\Laboratory\\DCS_LabWork\\PetriInputData\\HTC.txt");
 	
 	FLRS reader = new FLRS(new FV(FZ.NL), new FV(FZ.NM), new FV(FZ.ZR), new FV(FZ.PM), new FV(FZ.PL), 
 						   new FV(FZ.NL), new FV(FZ.NM), new FV(FZ.ZR), new FV(FZ.PM), new FV(FZ.PL), 

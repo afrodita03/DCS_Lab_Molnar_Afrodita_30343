@@ -8,7 +8,7 @@ import java.nio.file.Files;
 //For OETPN-c 
 public class OETPNInput {
 	public static void main(String[] args) throws InterruptedException, IOException {
-		File file = new File("D:\\PetriInputData\\OETPNInput.txt");
+		File file = new File("D:\\AUT AN 4 SEM 1\\Distributed Control Systems\\Laboratory\\DCS_LabWork\\PetriInputData\\OETPNInput.txt");
 		Files.deleteIfExists(file.toPath());
 		FileWriter fw = new FileWriter(file.getPath());
 		Float command = 0.55F;

@@ -29,7 +29,7 @@ public class RTC {
 	pn.PetriNetName = "RTC";
 	pn.NetworkPort = 1082;
 	
-	pn.SetInputFile("D:\\PetriInputData\\RTC.txt"); 
+	pn.SetInputFile("D:\\AUT AN 4 SEM 1\\Distributed Control Systems\\Laboratory\\DCS_LabWork\\PetriInputData\\RTC.txt");
 	
 	
 	FLRS reader = new FLRS(new FV(FZ.NL), new FV(FZ.NM), new FV(FZ.ZR), new FV(FZ.PM), new FV(FZ.PL), 

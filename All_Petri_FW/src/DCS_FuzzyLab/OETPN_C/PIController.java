@@ -233,8 +233,8 @@ public class PIController {
 			grdT3.condition = T3Ct1;
 
 			ArrayList<PlaceNameWithWeight> input3 = new ArrayList<>();
-			input3.add(new PlaceNameWithWeight("P5", 0.8F));
-			input3.add(new PlaceNameWithWeight("P7", 0.2F));
+			input3.add(new PlaceNameWithWeight("P5", 0.9F));
+			input3.add(new PlaceNameWithWeight("P7", 0.1F));
 
 			
 			ArrayList<String> Output3 = new ArrayList<>();

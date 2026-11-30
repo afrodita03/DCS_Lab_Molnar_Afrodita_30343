@@ -17,7 +17,7 @@ import Enumerations.LogicConnector;
 import Enumerations.TransitionCondition;
 import Enumerations.TransitionOperation;
 
-public class Exp3_Part1 {
+public class Exp3_Part1_ex2 {
 
 	public static PetriNet PN3() {
 		// ----------------------- SubPetri ------------------------------------
@@ -53,7 +53,7 @@ public class Exp3_Part1 {
 
 		DataTransfer p35 = new DataTransfer();
 		p35.SetName("p35");
-		p35.Value = new TransferOperation("localhost", "1080", "p6");
+		p35.Value = new TransferOperation("172.20.10.4", "1080", "p6");
 		mpn.PlaceList.add(p35);
 
 		DataFloat p36 = new DataFloat();
@@ -137,6 +137,39 @@ public class Exp3_Part1 {
 		return mpn;
 	}
 
+
+	public static PetriNet PN3Alternative() {
+
+		PetriNet mpn = PN3();
+		mpn.PetriNetName = "PN3Alternative";
+
+		((DataFloat) mpn.ConstantPlaceList.get(0)).SetValue(0.2f);
+		((DataFloat) mpn.ConstantPlaceList.get(1)).SetValue(4.0f);
+
+		for (PetriTransition t : mpn.Transitions) {
+
+			if (t.TransitionName.equals("t33")) {
+
+				Condition c1 = new Condition(t, "p34", TransitionCondition.NotNull);
+				Condition c2 = new Condition(t, "p34", TransitionCondition.LessThan, "constantVal2");
+
+				c1.SetNextCondition(LogicConnector.AND, c2);
+				t.GuardMappingList.get(0).condition = c1;
+			}
+
+			if (t.TransitionName.equals("t34")) {
+
+				Condition c1 = new Condition(t, "p33", TransitionCondition.NotNull);
+				Condition c2 = new Condition(t, "p33", TransitionCondition.MoreThan, "constantVal2");
+
+				c1.SetNextCondition(LogicConnector.AND, c2);
+				t.GuardMappingList.get(0).condition = c1;
+			}
+		}
+
+		return mpn;
+	}
+
 	public static void main(String[] args) {
 		PetriNet pn = new PetriNet();
 		pn.PetriNetName = "PN1";
@@ -149,6 +182,17 @@ public class Exp3_Part1 {
 		SubPetri pn3 = new SubPetri(PN3());
 		SP.SetValue(pn3);
 		pn.ConstantPlaceList.add(SP);
+
+
+		DataSubPetriNet alternative = new DataSubPetriNet();
+		alternative.SetName("PN3Alternative");
+		alternative.SetValue(new SubPetri(PN3Alternative()));
+		pn.ConstantPlaceList.add(alternative);
+
+		DataFloat limit2 = new DataFloat();
+		limit2.SetName("limit2");
+		limit2.SetValue(2.0f);
+		pn.ConstantPlaceList.add(limit2);
 
 		DataFloat p1 = new DataFloat();
 		p1.SetName("p1");
@@ -166,7 +210,7 @@ public class Exp3_Part1 {
 
 		DataTransfer p3Send = new DataTransfer();
 		p3Send.SetName("p3Send");
-		p3Send.Value = new TransferOperation("localhost", "1090", "p22");
+		p3Send.Value = new TransferOperation("172.20.10.3", "1090", "p22");
 		pn.PlaceList.add(p3Send);
 
 		DataFloat p4 = new DataFloat();
@@ -192,7 +236,7 @@ public class Exp3_Part1 {
 		t1.InputPlaceName.add("p2");
 
 		Condition T1Ct1 = new Condition(t1, "p1", TransitionCondition.NotNull);
-		Condition T1Ct2 = new Condition(t1, "p2", TransitionCondition.NotNull);
+		Condition T1Ct2 = new Condition(t1, "p2", TransitionCondition.LessThan, "limit2");
 		T1Ct1.SetNextCondition(LogicConnector.AND, T1Ct2);
 
 		GuardMapping grdT1 = new GuardMapping();
@@ -214,6 +258,20 @@ public class Exp3_Part1 {
 		grdT11.Activations.add(new Activation(t1, "p1", TransitionOperation.Move, "p4"));
 
 		t1.GuardMappingList.add(grdT11);
+
+		Condition T1Ct5 = new Condition(t1, "p1", TransitionCondition.NotNull);
+		Condition T1Ct6 = new Condition(t1, "p2", TransitionCondition.MoreThanOrEqual, "limit2");
+
+		T1Ct5.SetNextCondition(LogicConnector.AND, T1Ct6);
+
+		GuardMapping grdT12 = new GuardMapping();
+		grdT12.condition = T1Ct5;
+		grdT12.Activations.add(new Activation(t1, "PN3Alternative", TransitionOperation.Move, "p3"));
+		grdT12.Activations.add(new Activation(t1, "p1", TransitionOperation.Move, "p4"));
+		grdT12.Activations.add(new Activation(t1, "p2", TransitionOperation.Move, "p3-p31"));
+
+		t1.GuardMappingList.add(grdT12);
+
 		t1.Delay = 0;
 		pn.Transitions.add(t1);
 

@@ -70,8 +70,8 @@ public class Plant {
 				grdt_21.condition = T_21Ct1;
 				
 				ArrayList<PlaceNameWithWeight> input1 = new ArrayList<>();
-				input1.add(new PlaceNameWithWeight("x", 0.5F)); //a*x
-				input1.add(new PlaceNameWithWeight("u", 0.7F)); //b*u
+				input1.add(new PlaceNameWithWeight("x", 0.4F)); //a*x
+				input1.add(new PlaceNameWithWeight("u", 0.6F)); //b*u
 				
 				ArrayList<String> output1 = new ArrayList<>();
 				output1.add("x"); 

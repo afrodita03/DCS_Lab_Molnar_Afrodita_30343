@@ -6,16 +6,19 @@ import java.io.IOException;
 import java.nio.file.Files;
 
 //For testing the PI controller alone
-public class WheatherInput {
+public class WeatherInput {
 	public static void main(String[] args) throws InterruptedException, IOException {
-		File plant = new File("D:\\PetriInputData\\OutsideTemp.txt");
+		File plant = new File("D:\\AUT AN 4 SEM 1\\Distributed Control Systems\\Laboratory\\DCS_LabWork\\PetriInputData\\OutsideTemp.txt");
 		Files.deleteIfExists(plant.toPath());
 
-		File RTC = new File("D:\\PetriInputData\\RTC.txt");
+		File RTC = new File("D:\\AUT AN 4 SEM 1\\Distributed Control Systems\\Laboratory\\DCS_LabWork\\PetriInputData\\RTC.txt");
 		Files.deleteIfExists(RTC.toPath());
 
-		File HTC = new File("D:\\PetriInputData\\HTC.txt");
+		File HTC = new File("D:\\AUT AN 4 SEM 1\\Distributed Control Systems\\Laboratory\\DCS_LabWork\\PetriInputData\\HTC.txt");
 		Files.deleteIfExists(HTC.toPath());
+
+		File ORC = new File("D:\\AUT AN 4 SEM 1\\Distributed Control Systems\\Laboratory\\DCS_LabWork\\PetriInputData\\ORC.txt");
+		Files.deleteIfExists(ORC.toPath());
 
 		// Scenarios:
 		float winterDay[] = new float[] { -12.5F / 25, -15.0F / 25, -17.0F / 25, -20.0F / 25, -21.0F / 25, -19.0F / 25,
@@ -37,16 +40,20 @@ public class WheatherInput {
 		FileWriter fwPlant = new FileWriter(plant.getPath());
 		FileWriter fwRTC = new FileWriter(RTC.getPath());
 		FileWriter fwHTC = new FileWriter(HTC.getPath());
+		FileWriter fwORC = new FileWriter(ORC.getPath());
 
 		for (int i = 0; i < winterDay.length; i++) {
 			fwPlant.write("v1:" + winterDay[i] + "F\n");
 			fwRTC.write("P1:" + roomReference + "F\n");
 			fwHTC.write("P1:" + waterReference + "F\n");
+			fwORC.write("P1:" + winterDay[i] + "F\n");
 		}
 
 		fwPlant.close();
 		fwRTC.close();
 		fwHTC.close();
+		fwORC.close();
+
 		System.out.println("Done!");
 	}
 }

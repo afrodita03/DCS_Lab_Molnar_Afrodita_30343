@@ -21,7 +21,7 @@ public class OETPN {
 	pn.PetriNetName = "OETPN";
 	pn.NetworkPort = 1080;
 	
-	pn.SetInputFile("D:\\PetriInputData\\OETPNInput.txt");
+	pn.SetInputFile("D:\\AUT AN 4 SEM 1\\Distributed Control Systems\\Laboratory\\DCS_LabWork\\PetriInputData\\OETPNInput.txt");
 	
 	DataFuzzy p_00 = new DataFuzzy();
 	p_00.SetName("p_00");

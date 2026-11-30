@@ -31,12 +31,12 @@ public class Comparator {
 								   new FV(FZ.PL), new FV(FZ.PL), new FV(FZ.PM), new FV(FZ.ZR), new FV(FZ.NM),
 								   new FV(FZ.PL), new FV(FZ.PL), new FV(FZ.PL), new FV(FZ.PM),	new FV(FZ.ZR));
 	
-	FLRS separator = new FLRS(new FV(FZ.NL,FZ.FF), new FV(FZ.NL,FZ.FF), new FV(FZ.FF,FZ.FF), new FV(FZ.FF,FZ.PL),new FV(FZ.FF,FZ.PL));
+	FLRS separator = new FLRS(new FV(FZ.FF,FZ.NL), new FV(FZ.FF,FZ.NL), new FV(FZ.FF,FZ.FF), new FV(FZ.PL,FZ.FF),new FV(FZ.PL,FZ.FF));
 
 	differentiator.Print();
 	separator.Print();
 	
-	pn.SetInputFile("D:\\PetriInputData\\comparator.txt");
+	pn.SetInputFile("D:\\AUT AN 4 SEM 1\\Distributed Control Systems\\Laboratory\\DCS_LabWork\\PetriInputData\\comparator.txt");
 	
 	DataFuzzy p0 = new DataFuzzy();
 	p0.SetName("P0");
