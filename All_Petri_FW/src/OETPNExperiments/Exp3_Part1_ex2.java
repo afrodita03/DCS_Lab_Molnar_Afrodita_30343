@@ -53,7 +53,7 @@ public class Exp3_Part1_ex2 {
 
 		DataTransfer p35 = new DataTransfer();
 		p35.SetName("p35");
-		p35.Value = new TransferOperation("172.20.10.4", "1080", "p6");
+		p35.Value = new TransferOperation("localhost", "1080", "p6");
 		mpn.PlaceList.add(p35);
 
 		DataFloat p36 = new DataFloat();
@@ -139,33 +139,86 @@ public class Exp3_Part1_ex2 {
 
 
 	public static PetriNet PN3Alternative() {
-
-		PetriNet mpn = PN3();
+		PetriNet mpn = new PetriNet();
 		mpn.PetriNetName = "PN3Alternative";
+		mpn.NetworkPort = 0;
+		mpn.Delay = 1000;
 
-		((DataFloat) mpn.ConstantPlaceList.get(0)).SetValue(0.2f);
-		((DataFloat) mpn.ConstantPlaceList.get(1)).SetValue(4.0f);
+		DataFloat step = new DataFloat();
+		step.SetName("step");
+		step.SetValue(0.2f);
+		mpn.ConstantPlaceList.add(step);
 
-		for (PetriTransition t : mpn.Transitions) {
+		DataFloat limit = new DataFloat();
+		limit.SetName("limit");
+		limit.SetValue(4.0f);
+		mpn.ConstantPlaceList.add(limit);
 
-			if (t.TransitionName.equals("t33")) {
+		DataFloat p31 = new DataFloat();
+		p31.SetName("p31");
+		mpn.PlaceList.add(p31);
 
-				Condition c1 = new Condition(t, "p34", TransitionCondition.NotNull);
-				Condition c2 = new Condition(t, "p34", TransitionCondition.LessThan, "constantVal2");
+		DataFloat p32 = new DataFloat();
+		p32.SetName("p32");
+		mpn.PlaceList.add(p32);
 
-				c1.SetNextCondition(LogicConnector.AND, c2);
-				t.GuardMappingList.get(0).condition = c1;
-			}
+		DataFloat p33 = new DataFloat();
+		p33.SetName("p33");
+		mpn.PlaceList.add(p33);
 
-			if (t.TransitionName.equals("t34")) {
+		DataTransfer p34 = new DataTransfer();
+		p34.SetName("p34");
+		p34.Value = new TransferOperation("localhost", "1080", "p6");
+		mpn.PlaceList.add(p34);
 
-				Condition c1 = new Condition(t, "p33", TransitionCondition.NotNull);
-				Condition c2 = new Condition(t, "p33", TransitionCondition.MoreThan, "constantVal2");
+		PetriTransition t31 = new PetriTransition(mpn);
+		t31.TransitionName = "t31";
+		t31.InputPlaceName.add("p31");
 
-				c1.SetNextCondition(LogicConnector.AND, c2);
-				t.GuardMappingList.get(0).condition = c1;
-			}
-		}
+		ArrayList<String> operands = new ArrayList<>();
+		operands.add("p31");
+		operands.add("step");
+
+		GuardMapping g31 = new GuardMapping();
+		g31.condition = new Condition(t31, "p31", TransitionCondition.NotNull);
+		g31.Activations.add(new Activation(t31, operands, TransitionOperation.Add, "p32"));
+		t31.GuardMappingList.add(g31);
+		t31.Delay = 1;
+		mpn.Transitions.add(t31);
+
+		PetriTransition t32 = new PetriTransition(mpn);
+		t32.TransitionName = "t32";
+		t32.InputPlaceName.add("p32");
+
+		GuardMapping g32 = new GuardMapping();
+		g32.condition = new Condition(t32, "p32", TransitionCondition.NotNull);
+		g32.Activations.add(new Activation(t32, "p32", TransitionOperation.Move, "p33"));
+		t32.GuardMappingList.add(g32);
+		t32.Delay = 0;
+		mpn.Transitions.add(t32);
+
+		PetriTransition t33 = new PetriTransition(mpn);
+		t33.TransitionName = "t33";
+		t33.InputPlaceName.add("p33");
+
+		GuardMapping g33 = new GuardMapping();
+		g33.condition = new Condition(t33, "p33", TransitionCondition.LessThan, "limit");
+		g33.Activations.add(new Activation(t33, "p33", TransitionOperation.SendOverNetwork, "p34"));
+		g33.Activations.add(new Activation(t33, "p33", TransitionOperation.Move, "p31"));
+		t33.GuardMappingList.add(g33);
+		t33.Delay = 0;
+		mpn.Transitions.add(t33);
+
+		PetriTransition t34 = new PetriTransition(mpn);
+		t34.TransitionName = "t34";
+		t34.InputPlaceName.add("p33");
+
+		GuardMapping g34 = new GuardMapping();
+		g34.condition = new Condition(t34, "p33", TransitionCondition.MoreThan, "limit");
+		g34.Activations.add(new Activation(t34, "", TransitionOperation.StopPetriNet, ""));
+		t34.GuardMappingList.add(g34);
+		t34.Delay = 0;
+		mpn.Transitions.add(t34);
 
 		return mpn;
 	}
@@ -210,7 +263,7 @@ public class Exp3_Part1_ex2 {
 
 		DataTransfer p3Send = new DataTransfer();
 		p3Send.SetName("p3Send");
-		p3Send.Value = new TransferOperation("172.20.10.3", "1090", "p22");
+		p3Send.Value = new TransferOperation("localhost", "1090", "p22");
 		pn.PlaceList.add(p3Send);
 
 		DataFloat p4 = new DataFloat();
